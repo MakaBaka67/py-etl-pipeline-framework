@@ -1,0 +1,5 @@
+order_id,customer_email,qty,unit_price,status,updated_at
+1001,alice@example.com,2,49.50,paid,2026-12-28T09:00:00Z
+1002,bob@example.com,1,120.00,paid,2026-12-28T10:15:00Z
+1003,charlie@example.com,3,25.00,refunded,2026-12-28T11:30:00Z
+1004,dana@example.com,4,15.00,paid,2026-12-29T08:45:00Z

@@ -1,0 +1,33 @@
+name: daily_sales_etl
+description: Clean and enrich paid sales orders with data-quality gates
+tasks:
+  - id: clean_sales
+    incremental_column: updated_at
+    source:
+      type: csv
+      path: examples/raw_sales.csv
+    transforms:
+      - op: cast
+        mapping:
+          qty: int
+          unit_price: float
+      - op: filter
+        column: status
+        operator: eq
+        value: paid
+      - op: compute
+        target: total_amount
+        expression: multiply
+        columns: [qty, unit_price]
+    quality_checks:
+      - type: not_null
+        column: order_id
+      - type: unique
+        column: order_id
+      - type: range
+        column: total_amount
+        min_value: 0.01
+    sink:
+      type: json
+      path: out/clean_sales.json
+      mode: overwrite
